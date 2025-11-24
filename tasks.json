@@ -34,5 +34,13 @@
   {
     "task": "Faire à manger pour aider Maman",
     "done": false
+  },
+  {
+    "task": "Persévérer dans la vie",
+    "done": false
+  },
+  {
+    "task": "Cesser de me dévaloriser",
+    "done": false
   }
 ]

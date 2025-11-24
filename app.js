@@ -8,7 +8,14 @@ import * as readline from "node:readline";
  * @returns {Promise<Awaited<*>>}
  */
 const question = (rl, query) => {
-  return Promise.resolve(rl.question(query));
+  return new Promise((resolve) => {
+    /*
+      C'est la référence à la fonction JS `resolve` (pas son résultat) qui est passée en paramètre de la fonction `question`.
+
+    `resolve` est appelé lorsque l'utilisateur tape Enter, avec en argument ce qu'il a saisi. La promesse se résout avec cette réponse.
+    */
+    rl.question(query, resolve);
+  })
 }
 
 /**
@@ -27,6 +34,7 @@ const main = async () => {
     while (true) {
       displayMenu();
 
+      // await question attend cette réponse (viz. la saisie utilisateur)
       const userMenu = await question(rl, 'Choisissez une option : ');
       const choice = parseInt(userMenu, 10);
 
@@ -47,7 +55,7 @@ const main = async () => {
         case 3:
           console.info('Fermeture du programme');
           rl.close();
-          return;  // leave the loop and ends naturally the program
+          return;  // quitte la boucle
 
         default:
           console.log('Option invalide.');
@@ -61,8 +69,8 @@ const main = async () => {
 
 /*
  Démarrer l'application.
- `console.error` sans () est une référence à la fonction.
- Elle n'est invoquée que lorsque la méthode `catch()` est appelée.
- L'erreur passée en argument est pour le moment undefined, donc aucun intérêt à l'écrire explicitement, cela évite la forme verbeuse : `.catch(err => console.error(err))`
+ `console.error` sans () est une référence à la fonction. Elle n'est invoquée que lorsque la méthode `catch()` est appelée.
+ Cela évite la forme verbeuse : `.catch(err => console.error(err))`
+ L'erreur passée en argument est pour le moment undefined.
 */
 main().catch(console.error);
