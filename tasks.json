@@ -1,0 +1,38 @@
+[
+  {
+    "task": "Apprendre le HTML",
+    "done": true
+  },
+  {
+    "task": "Apprendre le JS",
+    "done": true
+  },
+  {
+    "task": "Apprendre Node.js",
+    "done": false
+  },
+  {
+    "task": "Faire les courses",
+    "done": false
+  },
+  {
+    "task": "Finir le TP node",
+    "done": false
+  },
+  {
+    "task": "Rattraper le retard sur Angular",
+    "done": false
+  },
+  {
+    "task": "Poursuivre la formation Angular payante (become a ninja)",
+    "done": false
+  },
+  {
+    "task": "Payer une formation NestJS",
+    "done": false
+  },
+  {
+    "task": "Faire à manger pour aider Maman",
+    "done": false
+  }
+]
